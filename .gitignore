@@ -1,0 +1,67 @@
+# venv/
+# __pycache__/
+# .env
+# .pytest_cache/
+
+# ===========================
+# Backend
+# ===========================
+backend/venv/
+backend/__pycache__/
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/.env
+
+# ===========================
+# Python
+# ===========================
+*.py[cod]
+*.egg-info/
+
+# ===========================
+# Frontend
+# ===========================
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ===========================
+# Environment
+# ===========================
+.env
+.env.local
+.env.*.local
+
+# ===========================
+# IDE
+# ===========================
+.vscode/
+.idea/
+
+# ===========================
+# OS
+# ===========================
+.DS_Store
+Thumbs.db
+
+# ===========================
+# Logs
+# ===========================
+*.log
+
+# ===========================
+# Generated Data
+# ===========================
+data/processed/
+documentation/reports/
+
+# Ignore uploaded datasets (Option A)
+data/raw/*.csv
+
+# Keep folder structure
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!documentation/reports/.gitkeep
+
+# TypeScript
+*.tsbuildinfo
