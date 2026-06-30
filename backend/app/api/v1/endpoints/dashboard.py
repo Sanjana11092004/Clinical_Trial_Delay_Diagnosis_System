@@ -1,8 +1,9 @@
 import os
 import json
 from fastapi import APIRouter, HTTPException
-from typing import Dict, Any
+from typing import Dict, Any, List
 from app.core.config import settings
+from app.models.schemas import DashboardOverview, RCAItem, RecommendationItem, AIInsights
 
 router = APIRouter()
 
@@ -13,23 +14,23 @@ def _load_json_report(filename: str) -> Dict[str, Any]:
     with open(filepath, "r") as f:
         return json.load(f)
 
-@router.get("/analytics")
+@router.get("/analytics", response_model=Dict[str, Any])
 def get_analytics():
     return _load_json_report("initial_analytics_summary.json")
 
-@router.get("/rca")
+@router.get("/rca", response_model=List[RCAItem])
 def get_rca():
     return _load_json_report("rca_results.json")
 
-@router.get("/ai-insights")
+@router.get("/ai-insights", response_model=AIInsights)
 def get_ai_insights():
     return _load_json_report("ai_insights.json")
 
-@router.get("/recommendations")
+@router.get("/recommendations", response_model=List[RecommendationItem])
 def get_recommendations():
     return _load_json_report("recommendations.json")
 
-@router.get("/overview")
+@router.get("/overview", response_model=DashboardOverview)
 def get_dashboard_overview():
     try:
         analytics = _load_json_report("initial_analytics_summary.json")
@@ -51,3 +52,4 @@ def get_dashboard_overview():
         raise e
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+

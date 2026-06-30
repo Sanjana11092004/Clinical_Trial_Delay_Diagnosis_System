@@ -5,3 +5,5 @@ pandas
 groq
 python-multipart
 python-dotenv
+openpyxl
+xlrd
